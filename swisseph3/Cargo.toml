@@ -14,8 +14,6 @@ categories = ["science", "api-bindings", "date-and-time"]
 # license as Swiss Ephemeris 3 and pyswisseph3: the file LICENSE (AGPL or SE Professional License)
 license-file = "LICENSE"
 readme = "README.md"
-# no publish without Alois's go (CLAUDE.md)
-publish = false
 
 [dependencies]
 swisseph3-sys = { path = "../swisseph3-sys", version = "=3.2.0" }
