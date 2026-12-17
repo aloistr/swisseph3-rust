@@ -238,8 +238,9 @@ fn main() -> swisseph3::Result<()> {
     println!("\nHouses (Placidus):");
     println!("  ASC  {}", fmt_lon(h.ascmc[sys::SE_ASC as usize]));
     println!("  MC   {}", fmt_lon(h.ascmc[sys::SE_MC as usize]));
-    for i in 1..=12 {
-        println!("  {:2}   {}", i, fmt_lon(h.cusps[i]));
+    // C numbering: cusps[1] is house 1 ... cusps[12] is house 12, cusps[0] is 0
+    for (i, cusp) in h.cusps.iter().enumerate().skip(1) {
+        println!("  {:2}   {}", i, fmt_lon(*cusp));
     }
     println!("\nAspects:");
     for (a, asp, b, orb) in find_aspects(&pos) {
