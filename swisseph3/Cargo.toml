@@ -1,0 +1,21 @@
+[package]
+name = "swisseph3"
+# SE release number in short form (rule of 15-dec-2026): SE 3.02.00 -> 3.2.0
+version = "3.2.0"
+edition = "2021"
+description = "Swiss Ephemeris 3 (Astrodienst): safe Rust API with thread-safe contexts"
+repository = "https://github.com/aloistr/swisseph3-rust"
+homepage = "https://www.astro.com/swisseph/"
+# no documentation field: crates.io then links to docs.rs (Cargo Book, manifest)
+# keywords: at most 5, each at most 20 ASCII characters (Cargo Book, manifest)
+keywords = ["astrology", "astronomy", "ephemeris", "swisseph", "horoscope"]
+# categories: slugs of https://crates.io/category_slugs (checked 17-dec-2026)
+categories = ["science", "api-bindings", "date-and-time"]
+# license as Swiss Ephemeris 3 and pyswisseph3: the file LICENSE (AGPL or SE Professional License)
+license-file = "LICENSE"
+readme = "README.md"
+# no publish without Alois's go (CLAUDE.md)
+publish = false
+
+[dependencies]
+swisseph3-sys = { path = "../swisseph3-sys", version = "=3.2.0" }

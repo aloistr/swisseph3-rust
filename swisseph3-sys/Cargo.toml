@@ -1,0 +1,36 @@
+[package]
+name = "swisseph3-sys"
+# SE release number in short form (rule of 15-dec-2026): SE 3.02.00 -> 3.2.0
+version = "3.2.0"
+edition = "2021"
+description = "Raw FFI bindings to the Swiss Ephemeris 3 C library (Astrodienst)"
+repository = "https://github.com/aloistr/swisseph3-rust"
+homepage = "https://www.astro.com/swisseph/"
+# no documentation field: crates.io then links to docs.rs (Cargo Book, manifest)
+# keywords: at most 5, each at most 20 ASCII characters (Cargo Book, manifest)
+keywords = ["astrology", "astronomy", "ephemeris", "swisseph", "ffi"]
+# categories: slugs of https://crates.io/category_slugs (checked 17-dec-2026)
+categories = ["science", "external-ffi-bindings"]
+# license as Swiss Ephemeris 3 and pyswisseph3: the file LICENSE (AGPL or SE Professional License)
+license-file = "LICENSE"
+readme = "README.md"
+# no publish without Alois's go (CLAUDE.md)
+publish = false
+links = "swisseph3"
+build = "build.rs"
+# package only the crate files and the C sources the build uses (SWEOBJ
+# of the v3.02.00 makefile and the headers they include), not the whole
+# swisseph3 repository of the submodule libswe
+include = [
+    "Cargo.toml", "LICENSE", "README.md", "build.rs", "src/**/*.rs", "tests/**/*.rs",
+    "libswe/swecl.c", "libswe/sweph.c", "libswe/swephlib.c", "libswe/swejpl.c",
+    "libswe/swemmoon.c", "libswe/swemplan.c", "libswe/swedate.c", "libswe/swehouse.c",
+    "libswe/swehel.c", "libswe/swecross.c", "libswe/swefixstar.c", "libswe/swesid.c",
+    "libswe/swefile.c", "libswe/sweapp.c", "libswe/sepl_18.c", "libswe/sepl_12.c",
+    "libswe/sefstars_dat.c", "libswe/seorbel_dat.c",
+    "libswe/swephexp.h", "libswe/sweodef.h", "libswe/sweph.h", "libswe/swephlib.h",
+    "libswe/swejpl.h", "libswe/swehouse.h", "libswe/swenut2000a.h",
+]
+
+[build-dependencies]
+cc = "1.14"

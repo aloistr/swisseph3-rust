@@ -1,0 +1,9 @@
+[package]
+name = "gen-bindings"
+version = "0.0.0"
+edition = "2021"
+description = "Developer tool: regenerates swisseph3-sys/src/bindings.rs from swephexp.h"
+publish = false
+
+[dependencies]
+bindgen = { version = "0.73", features = ["prettyplease"] }

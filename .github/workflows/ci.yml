@@ -1,0 +1,62 @@
+# Build and test swisseph3-sys and swisseph3 on Linux, Windows and macOS
+# (x86_64 and arm64), and check lint, docs and the crate package.
+#
+# Runs only when started by hand (Actions tab, "Run workflow", or
+#   gh workflow run ci.yml -R aloistr/swisseph3-rust
+# ), as the workflows of nse3 and pyswisseph3: no push trigger.
+#
+# Needs the SE3 sources as the git submodule swisseph3-sys/libswe
+# (aloistr/swisseph3, public), so the checkout needs no token for it.
+# Rust (cargo, rustup) is preinstalled on all runner images used here
+# (actions/runner-images, image READMEs, checked 17-dec-2026).
+# tools/gen-bindings is excluded: it needs libclang and is only a
+# maintainer tool.
+
+name: CI
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Test on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      # one failing machine does not cancel the others
+      fail-fast: false
+      matrix:
+        # Linux x86_64 and aarch64, Windows AMD64 and ARM64,
+        # macOS Intel (macos-15-intel) and Apple Silicon (macos-15)
+        os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest, windows-11-arm, macos-15-intel, macos-15]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          submodules: true
+          persist-credentials: false
+      - name: Rust version
+        run: rustc --version && cargo --version
+      - name: Tests
+        run: cargo test --workspace --exclude gen-bindings
+      - name: Example program
+        run: cargo run -p swisseph3 --example chart_example
+
+  checks:
+    name: Lint, docs, package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          submodules: true
+          persist-credentials: false
+      - name: Clippy
+        run: |
+          rustup component add clippy
+          cargo clippy --workspace --exclude gen-bindings --all-targets
+      - name: Docs without warnings
+        env:
+          RUSTDOCFLAGS: -D warnings
+        run: cargo doc --workspace --exclude gen-bindings --no-deps
+      - name: Package swisseph3-sys (builds the crate from the packaged files)
+        run: |
+          cargo package -p swisseph3-sys
+          ls -l target/package/*.crate
