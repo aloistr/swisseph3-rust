@@ -55,6 +55,9 @@ fn occult_backward(backward: bool, one_try: bool) -> i32 {
     b
 }
 
+/// # Eclipses and occultations
+///
+/// Rarely needed in astrology programs.
 impl Context {
     /// Next solar eclipse anywhere on Earth (`swe_ctx_sol_eclipse_when_glob`);
     /// `ecl_type` SE_ECL_* or 0 for any.

@@ -11,6 +11,9 @@ fn cross_result(jx: f64, jd: f64, e: &Serr) -> Result<f64> {
     Ok(jx)
 }
 
+/// # Crossings of the Sun and Moon
+///
+/// Rarely needed in astrology programs.
 impl Context {
     /// Next crossing of the Sun over longitude `x2cross`, Julian day in TT
     /// (`swe_ctx_solcross`).

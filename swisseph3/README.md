@@ -1,7 +1,9 @@
 # swisseph3
 
 Official Rust binding for Swiss Ephemeris 3 (SE3), maintained by Astrodienst AG.
-This version contains Swiss Ephemeris 3.02.00.
+This version, swisseph3 3.2.1, contains Swiss Ephemeris 3.02.00.
+
+Documentation: https://www.astro.com/swisseph/bindings/rust/
 
 ## About
 
@@ -27,14 +29,14 @@ fn main() -> swisseph3::Result<()> {
     let jd = swisseph3::julday(2000, 1, 1, 12.0, true);
     let sun = ctx.calc_ut(jd, sys::SE_SUN, sys::SEFLG_SPEED)?;
     println!("Sun {:.7}  speed {:.7}", sun.xx[0], sun.xx[3]);
-    let houses = ctx.houses_ex(jd, 0, 47.38, 8.55, 'P');
+    let houses = ctx.houses(jd, 47.38, 8.55, 'P');
     println!("Ascendant {:.7}", houses.ascmc[0]);
     Ok(())
 }
 ```
 
 - `Context::new()` creates a context with the default ephemeris path; `ctx.set_ephe_path(dir)` sets the directory of the ephemeris files.
-- The methods of `Context` are the functions of the C library: `ctx.calc_ut()` calls `swe_ctx_calc_ut()`, `ctx.houses_ex()` calls `swe_ctx_houses_ex()`, and so on. Each method names its C function in its documentation; the Swiss Ephemeris manual of that function applies.
+- The methods of `Context` are the functions of the C library: `ctx.calc_ut()` calls `swe_ctx_calc_ut()`, `ctx.houses()` calls `swe_ctx_houses()`, and so on. Each method names its C function in its documentation; the Swiss Ephemeris manual of that function applies.
 - The 28 functions of the C library that use no state are plain functions of the crate, e.g. `swisseph3::julday()`, `swisseph3::revjul()`, `swisseph3::degnorm()`, `swisseph3::version()`.
 - Constants have the names of the C library, as in the Swiss Ephemeris manual, under `swisseph3::sys`: `sys::SE_SUN`, `sys::SEFLG_SPEED`, `sys::SE_SIDM_LAHIRI`, `sys::SE_CALC_RISE`.
 - Errors of the C library come back as `Err(swisseph3::Error { code, message })` with the message the library wrote. Warnings that come with a valid result (e.g. an ephemeris file not found) are in the field `warning` of the result.
@@ -80,7 +82,7 @@ Each context has its own settings (ephemeris path, observer, sidereal mode), its
 
 ## Documentation
 
-- The documentation of the crate: https://docs.rs/swisseph3 (locally: `cargo doc --open`).
+- The documentation of the crate: https://www.astro.com/swisseph/bindings/rust/ and https://docs.rs/swisseph3 (locally: `cargo doc --open`). It starts with a complete chart (planets, signs, houses) and the built-in asteroids.
 - The Swiss Ephemeris programming manual: https://www.astro.com/swisseph/swephprg3.htm
 
 ## Questions and bug reports

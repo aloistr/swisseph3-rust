@@ -1,7 +1,9 @@
 # swisseph3-rust
 
 Official Rust binding for Swiss Ephemeris 3 (SE3), maintained by Astrodienst AG.
-This version contains Swiss Ephemeris 3.02.00.
+This version (swisseph3 3.2.1, swisseph3-sys 3.2.0) contains Swiss Ephemeris 3.02.00.
+
+Documentation: https://www.astro.com/swisseph/bindings/rust/
 
 The repository holds two crates:
 

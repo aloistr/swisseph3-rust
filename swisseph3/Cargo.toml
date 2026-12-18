@@ -1,7 +1,9 @@
 [package]
 name = "swisseph3"
-# SE release number in short form (rule of 15-dec-2026): SE 3.02.00 -> 3.2.0
-version = "3.2.0"
+# SE release number in short form (rule of 15-dec-2026): SE 3.02.00 -> 3.2.0;
+# a release of the binding alone takes the next patch number (Alois
+# 18-dec-2026): 3.2.1 = new documentation, still SE 3.02.00
+version = "3.2.1"
 edition = "2021"
 description = "Swiss Ephemeris 3 (Astrodienst): safe Rust API with thread-safe contexts"
 repository = "https://github.com/aloistr/swisseph3-rust"

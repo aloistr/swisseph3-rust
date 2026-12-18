@@ -18,6 +18,9 @@ pub struct VisLimit {
     pub dret: [f64; 8],
 }
 
+/// # Heliacal events and visibility
+///
+/// Rarely needed in astrology programs.
 impl Context {
     /// Next heliacal event of a planet or star (`swe_ctx_heliacal_ut`);
     /// `event_type` SE_HELIACAL_RISING etc. Returns dret\[0\] start,

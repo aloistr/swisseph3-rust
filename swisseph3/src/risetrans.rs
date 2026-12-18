@@ -3,6 +3,9 @@
 use crate::util::*;
 use crate::{sys, Context, Result};
 
+/// # Rising, setting, transits, horizon
+///
+/// Rarely needed in astrology programs.
 impl Context {
     /// Next rising, setting or meridian transit after `jd_ut`
     /// (`swe_ctx_rise_trans`); `star` None uses `body`; `rsmi` SE_CALC_RISE,

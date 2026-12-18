@@ -37,6 +37,7 @@ pub struct SplitDeg {
     pub sign: i32,
 }
 
+/// # Time, Delta T, sidereal time
 impl Context {
     /// Julian days in TT and UT1 from a UTC date (`swe_ctx_utc_to_jd`):
     /// (jd_tt, jd_ut1).
@@ -137,11 +138,4 @@ impl Context {
         unsafe { sys::swe_ctx_set_interpolate_nut(self.as_ptr(), interpolate as sys::AS_BOOL) };
     }
 
-    /// Splits decimal degrees (`swe_ctx_split_deg`); `roundflag` SE_SPLIT_DEG_*
-    /// bits (manual 18.6.8).
-    pub fn split_deg(&mut self, ddeg: f64, roundflag: i32) -> SplitDeg {
-        let mut s = SplitDeg { deg: 0, min: 0, sec: 0, secfr: 0.0, sign: 0 };
-        unsafe { sys::swe_ctx_split_deg(self.as_ptr(), ddeg, roundflag, &mut s.deg, &mut s.min, &mut s.sec, &mut s.secfr, &mut s.sign) };
-        s
-    }
 }

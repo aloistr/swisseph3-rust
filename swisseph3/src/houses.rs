@@ -50,7 +50,7 @@ fn c_cusps(b: &Buf, hsys: char) -> Vec<f64> {
     v
 }
 
-fn make_houses(cusps: &Buf, ascmc: &Buf, hsys: char, ret: c_int) -> Houses {
+pub(crate) fn make_houses(cusps: &Buf, ascmc: &Buf, hsys: char, ret: c_int) -> Houses {
     Houses {
         cusps: c_cusps(cusps, hsys),
         ascmc: head(ascmc),
@@ -58,15 +58,8 @@ fn make_houses(cusps: &Buf, ascmc: &Buf, hsys: char, ret: c_int) -> Houses {
     }
 }
 
+/// # Other house functions
 impl Context {
-    /// House cusps and angles (`swe_ctx_houses`). `hsys` is the house
-    /// system letter, e.g. 'P' Placidus, 'K' Koch, 'W' whole sign.
-    pub fn houses(&mut self, jd_ut: f64, geolat: f64, geolon: f64, hsys: char) -> Houses {
-        let (mut c, mut a) = (buf(), buf());
-        let ret = unsafe { sys::swe_ctx_houses(self.as_ptr(), jd_ut, geolat, geolon, hsys as c_int, c.as_mut_ptr(), a.as_mut_ptr()) };
-        make_houses(&c, &a, hsys, ret)
-    }
-
     /// House cusps and angles with flags, e.g. SEFLG_SIDEREAL
     /// (`swe_ctx_houses_ex`).
     pub fn houses_ex(&mut self, jd_ut: f64, flags: i32, geolat: f64, geolon: f64, hsys: char) -> Houses {
