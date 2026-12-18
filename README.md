@@ -4,6 +4,7 @@ Official Rust binding for Swiss Ephemeris 3 (SE3), maintained by Astrodienst AG.
 This version (swisseph3 3.2.1, swisseph3-sys 3.2.0) contains Swiss Ephemeris 3.02.00.
 
 Documentation: https://www.astro.com/swisseph/bindings/rust/
+It starts with a complete chart (planets, signs, houses) and the built-in asteroids; everything else is on one page, Other functions.
 
 The repository holds two crates:
 
