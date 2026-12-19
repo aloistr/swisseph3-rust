@@ -21,6 +21,6 @@ cargo test --workspace --exclude gen-bindings
 
 `tools/gen-bindings` regenerates `swisseph3-sys/src/bindings.rs` from the C header `swephexp.h` (needs libclang); it is a tool for the maintainers and is not published.
 
-Questions and bug reports: on the Swiss Ephemeris mailing list, https://groups.io/g/swisseph
+Questions and bug reports: Raise an issue in this repository, or report on the Swiss Ephemeris mailing list, https://groups.io/g/swisseph
 
 License: the same dual license as Swiss Ephemeris, the GNU Affero General Public License (AGPL) or the Swiss Ephemeris Professional License of Astrodienst. See the file LICENSE.
